@@ -1,0 +1,23 @@
+# Maven target build folder
+/target/
+*.war
+
+# Embedded H2 Database files
+aeroorder_db.mv.db
+aeroorder_db.trace.db
+aeroorder_db.lock.db
+*.db
+
+# Temporary artifacts and logs
+*.log
+/scratch/
+admin-order-panel.zip
+
+# IDE configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

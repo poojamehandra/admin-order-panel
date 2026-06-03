@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroOrder // Admin Control Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">A</div>
+        <div class="logo-text">AeroOrder</div>
+      </div>
+      
+      <nav style="flex-grow: 1;">
+        <ul class="sidebar-menu">
+          <li class="menu-item active" data-view="dashboard">
+            <a href="#dashboard">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="menu-item" data-view="orders">
+            <a href="#orders">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>Orders</span>
+            </a>
+          </li>
+          <li class="menu-item" data-view="products">
+            <a href="#products">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>Products</span>
+            </a>
+          </li>
+          <li class="menu-item" data-view="customers">
+            <a href="#customers">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Customers</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer User Profile -->
+      <div class="sidebar-footer">
+        <div class="cell-avatar" style="width: 40px; height: 40px; border-radius: 50%; font-size: 14px; font-weight: 700; background: var(--primary-light); color: var(--primary);">
+          JD
+        </div>
+        <div class="user-info">
+          <div class="user-name">John Doe</div>
+          <div class="user-role">Super Administrator</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main View Panel -->
+    <main class="main-content">
+      <!-- Shared Navigation Header -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="icon-btn menu-toggle" id="menu-toggle">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-title-area">
+            <h1 class="page-title" id="current-view-title">Dashboard</h1>
+            <span class="page-subtitle" id="current-view-subtitle">Real-time statistics & visual analytics</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Global Search -->
+          <div class="search-bar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="global-search" placeholder="Quick search dashboard...">
+          </div>
+
+          <!-- Light/Dark Toggle -->
+          <button class="icon-btn" id="theme-toggle" title="Toggle color theme">
+            <svg id="theme-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="theme-moon" style="display: none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <!-- Notifications Center -->
+          <button class="icon-btn" id="notif-btn" title="View alerts">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="badge-dot" id="notif-badge" style="display: none;"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content Mounting Point -->
+      <div class="content-wrapper" id="content-mount">
+        <!-- Rendered view files will populate here dynamically -->
+      </div>
+    </main>
+
+    <!-- Global Modals System -->
+    
+    <!-- Modal 1: Order Details & Status Transition (Invoice View) -->
+    <div class="modal-overlay" id="order-details-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="order-invoice-title">Invoice #ORD-1029</h3>
+          <button class="modal-close" onclick="closeModal('order-details-modal')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="order-invoice-body">
+          <!-- Dynamic details content populated by JS -->
+        </div>
+        <div class="modal-footer">
+          <div class="invoice-actions-section" style="margin-right: auto; display: flex; gap: 8px;">
+            <button class="btn btn-secondary" onclick="window.print()">
+              <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Print Invoice
+            </button>
+          </div>
+          <button class="btn btn-secondary" onclick="closeModal('order-details-modal')">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Create Order Wizard -->
+    <div class="modal-overlay" id="create-order-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Create Manual Order</h3>
+          <button class="modal-close" onclick="closeModal('create-order-modal')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="create-order-form" onsubmit="handleCreateOrderSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="order-customer-select">Customer</label>
+                <select id="order-customer-select" class="select-input" required>
+                  <!-- Populate customers dynamically -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="order-payment-select">Payment Method</label>
+                <select id="order-payment-select" class="select-input" required>
+                  <option value="Credit Card">Credit Card</option>
+                  <option value="PayPal">PayPal</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="Cash on Delivery">Cash on Delivery</option>
+                </select>
+              </div>
+              
+              <!-- Selected Products Builder Section -->
+              <div class="form-group col-span-2">
+                <label style="display:flex; justify-content:space-between; align-items:center;">
+                  <span>Order Items</span>
+                  <button type="button" class="btn btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="addOrderItemsBuilderRow()">+ Add Item</button>
+                </label>
+                <div class="order-items-builder" id="items-builder-container">
+                  <!-- Row inputs inserted dynamically -->
+                </div>
+              </div>
+
+              <!-- Price Summary Overview Panel -->
+              <div class="form-group col-span-2" style="background:var(--bg-app); padding:16px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                  <span style="font-weight:600; font-size:13px; color:var(--text-secondary);">Subtotal:</span>
+                  <span id="wizard-subtotal" style="font-weight:700;">$0.00</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center;">
+                  <span style="font-weight:600; font-size:13px; color:var(--text-secondary);">Discount %:</span>
+                  <input type="number" id="wizard-discount" class="text-input" min="0" max="100" value="0" style="padding:4px 8px; width:70px; text-align:right;" oninput="recalculateWizardTotals()">
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                  <span style="font-weight:600; font-size:13px; color:var(--text-secondary);">Tax Rate (10% standard):</span>
+                  <span style="font-weight:600;">$0.00</span>
+                </div>
+                <hr style="border:0; border-top:1px solid var(--border-color); margin:8px 0;">
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="font-weight:800; font-size:15px; color:var(--text-primary);">Total Price:</span>
+                  <span id="wizard-total" style="font-weight:800; font-size:16px; color:var(--primary);">$0.00</span>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" onclick="closeModal('create-order-modal')">Cancel</button>
+          <button class="btn" type="submit" form="create-order-form">Create Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Add/Edit Product Modal -->
+    <div class="modal-overlay" id="product-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="product-modal-title">Add New Product</h3>
+          <button class="modal-close" onclick="closeModal('product-modal')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="product-form" onsubmit="handleProductSubmit(event)">
+            <input type="hidden" id="product-form-id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="product-form-name">Product Name</label>
+                <input type="text" id="product-form-name" class="text-input" required placeholder="e.g. Astro Wireless Pro Headphones">
+              </div>
+              <div class="form-group">
+                <label for="product-form-category">Category</label>
+                <select id="product-form-category" class="select-input" required>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Footwear">Footwear</option>
+                  <option value="Apparel">Apparel</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Office Equipment">Office Equipment</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="product-form-price">Price ($)</label>
+                <input type="number" step="0.01" min="0.01" id="product-form-price" class="text-input" required placeholder="e.g. 199.99">
+              </div>
+              <div class="form-group">
+                <label for="product-form-stock">Initial Stock Level</label>
+                <input type="number" min="0" id="product-form-stock" class="text-input" required placeholder="e.g. 50">
+              </div>
+              <div class="form-group col-span-2">
+                <label for="product-form-sku">SKU Code (Unique identifier)</label>
+                <input type="text" id="product-form-sku" class="text-input" required placeholder="e.g. ELEC-PRO-HEAD-01">
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" onclick="closeModal('product-modal')">Cancel</button>
+          <button class="btn" type="submit" form="product-form">Save Product</button>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Script Declarations -->
+  <script src="js/store.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/orders.js"></script>
+  <script src="js/views/products.js"></script>
+  <script src="js/views/customers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
